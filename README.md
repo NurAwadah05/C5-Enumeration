@@ -1,28 +1,46 @@
 # C5-Enumeration
 
-# IKB21403 – Vulnerability Analysis
-## Chapter 5: Enumeration
-
-**Attacker Machine:** Kali Linux  
-**Victim Machine:** Metasploitable 2
-
----
-
 ## Challenge 1 – NetBIOS Enumeration
 
 ### Objective
-To identify NetBIOS information from the target machine, including its hostname and registered network services.
+To identify the NetBIOS information of the target machine using the Windows command prompt.
 
 ### Tool Used
-- nbtscan
+- Windows Command Prompt
+- NBTSTAT
 
 ### Command
-```bash
-nbtscan TARGET_IP
+```cmd
+nbtstat -A 192.168.56.104
 ```
 
 ### Findings
-[Insert actual findings after completing the scan.]
+The NetBIOS enumeration successfully identified the target machine with IP address `192.168.56.104`.
 
-### Evidence
-Screenshot 1: NetBIOS Enumeration Result.
+The scan revealed the NetBIOS name `METASPLOITABLE` and the workgroup name `WORKGROUP`. The entry `<20>` indicates that the target registered the file server service.
+
+
+<img width="542" height="482" alt="image" src="https://github.com/user-attachments/assets/e238f3e6-1f8f-4048-aafa-256fa5427194" />
+
+## Challenge 2 – Fast Nmap Scan
+
+### Objective
+To identify open TCP ports and running services on the target machine using a fast Nmap scan.
+
+### Tool Used
+- Nmap 7.993
+- Zenmap
+
+### Command
+```bash
+nmap -F 192.168.56.104
+```
+
+### Findings
+The Nmap fast scan successfully detected the target machine at IP address `192.168.56.104`.
+
+A total of 18 open TCP ports and 82 closed TCP ports were identified. The discovered services included FTP, SSH, Telnet, SMTP, DNS, HTTP, SMB, MySQL, PostgreSQL and VNC.
+
+
+<img width="787" height="760" alt="image" src="https://github.com/user-attachments/assets/d674fbd1-f130-4531-9bf5-aed8ec2ced66" />
+
