@@ -44,6 +44,31 @@ A total of 18 open TCP ports and 82 closed TCP ports were identified. The discov
 
 <img width="787" height="760" alt="image" src="https://github.com/user-attachments/assets/d674fbd1-f130-4531-9bf5-aed8ec2ced66" />
 
+## Challenge 3 – DNS Records Enumeration
+
+DNS enumeration was performed using `nslookup` and `dig` commands to retrieve DNS information for the domain `google.com`.
+
+**Commands Used:**
+
+1. `nslookup google.com`
+2. `dig ANY google.com`
+3. `dig MX google.com`
+
+**Results:**
+
+- **A Record:** Retrieved the IPv4 address of google.com.
+- **AAAA Record:** Retrieved the IPv6 address information.
+- **MX Record:** Identified `smtp.google.com` as the mail server.
+- **NS Records:** Identified Google's DNS name servers, including `ns1.google.com`, `ns2.google.com`, `ns3.google.com`, and `ns4.google.com`.
+
+<img width="302" height="435" alt="Screenshot 2026-12-10 221941" src="https://github.com/user-attachments/assets/4721fa21-ca32-46a5-9988-866ec1cfe130" />
+
+<img width="938" height="666" alt="Screenshot 2026-12-10 222046" src="https://github.com/user-attachments/assets/e57655ae-5726-4b12-820c-1bb0d0fd91ca" />
+
+<img width="575" height="366" alt="Screenshot 2026-12-10 222112" src="https://github.com/user-attachments/assets/030cda5d-0c3b-4f7e-a0c1-a5b788487c64" />
+
+The DNS enumeration successfully retrieved domain information, including IP addresses, mail server details, and name server records. These results demonstrate how DNS tools can be used to gather information about a domain.
+
 ## Challenge 5 – TTL OS Fingerprinting**
 
 The ping command was used to identify the target operating system based on its TTL value.
