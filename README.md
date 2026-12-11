@@ -79,3 +79,43 @@ Command:
 The target returned a TTL value of 64. Based on the TTL reference, the target operating system is identified as Linux/Unix.
 
 <img width="560" height="192" alt="image" src="https://github.com/user-attachments/assets/9d0957c8-92ce-48c5-9dc6-e594eb738aa3" />
+
+## Challenge 7 – SMTP VRFY / EXPN
+
+The SMTP service was tested using Netcat to check whether the server allows username verification and mailing list expansion.
+
+**Commands Used:**
+
+1. `nc 192.168.56.104 25`
+2. `VRFY root`
+3. `EXPN admin`
+
+**Results:**
+
+- SMTP banner: `220 metasploitable.localdomain ESMTP Postfix (Ubuntu)`
+- VRFY root: `252 2.0.0 root`
+- EXPN admin: `502 5.5.2 Error: command not recognized`
+
+<img width="455" height="157" alt="image" src="https://github.com/user-attachments/assets/9d633422-ac30-4759-a170-f38a704ec664" />
+
+
+The SMTP server responded to the VRFY command with status code 252, which does not directly confirm the validity of the username. The EXPN command was not recognized by the server. Therefore, username verification and mailing list expansion were restricted.
+
+## Challenge 9 – FTP Banner
+
+The Netcat tool was used to connect to the FTP service on the target system and retrieve its service banner.
+
+**Command Used:**
+
+`nc 192.168.56.104 21`
+
+**Result:**
+
+The server returned the following banner:
+
+`220 (vsFTPd 2.3.4)`
+
+<img width="215" height="77" alt="image" src="https://github.com/user-attachments/assets/7ef84382-570a-4681-bc5a-91dab5244861" />
+
+
+The FTP service is running vsFTPd version 2.3.4 on port 21. The server version was successfully identified through banner grabbing.
