@@ -44,3 +44,13 @@ A total of 18 open TCP ports and 82 closed TCP ports were identified. The discov
 
 <img width="787" height="760" alt="image" src="https://github.com/user-attachments/assets/d674fbd1-f130-4531-9bf5-aed8ec2ced66" />
 
+## Challenge 5 – TTL OS Fingerprinting**
+
+The ping command was used to identify the target operating system based on its TTL value.
+
+Command:
+`ping -c 4 192.168.56.104`
+
+The target returned a TTL value of 64. Based on the TTL reference, the target operating system is identified as Linux/Unix.
+
+<img width="560" height="192" alt="image" src="https://github.com/user-attachments/assets/9d0957c8-92ce-48c5-9dc6-e594eb738aa3" />
