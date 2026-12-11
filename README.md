@@ -119,3 +119,28 @@ The server returned the following banner:
 
 
 The FTP service is running vsFTPd version 2.3.4 on port 21. The server version was successfully identified through banner grabbing.
+
+## Challenge 10 – Anonymous FTP Login
+
+**Tool Used:** FTP Client
+
+**Command:**
+```bash
+ftp 192.168.56.104
+```
+
+**Procedure:**
+
+The FTP server was accessed using the anonymous username without providing a password.
+
+**Results:**
+
+The server returned `230 Login successful`, confirming that anonymous FTP login was allowed.
+
+The `pwd` command showed the remote directory as `/`. The `ls` command completed successfully but did not display any files or directories.
+
+<img width="431" height="290" alt="image" src="https://github.com/user-attachments/assets/a0a25076-f89d-4a36-97a7-3b15b7a4f43c" />
+
+
+Anonymous FTP access was successfully enabled on the target system. However, no files or directories were listed in the root directory during the enumeration.
+
