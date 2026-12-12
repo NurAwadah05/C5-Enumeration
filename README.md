@@ -286,3 +286,22 @@ Nmap did not display a specific accuracy percentage in the scan output.
 **Accuracy:** Not displayed by Nmap.
 <img width="760" height="652" alt="image" src="https://github.com/user-attachments/assets/c5ee3421-bfca-4fa5-8b53-4d9cffd835c6" />
 
+
+## Challenge 19 – RPC Info Enumeration
+
+**Tool Used:** rpcinfo
+
+**Target IP:** 192.168.56.104
+
+**Command:**
+```bash
+rpcinfo -p 192.168.56.104
+```
+
+**Results:**
+
+The RPC enumeration successfully identified several RPC services running on the target system. The detected services included portmapper on port 111, NFS on port 2049, mountd on ports 41114 and 42665, and status on ports 51740 and 49530.
+
+The scan also identified additional services such as nlockmgr.
+
+<img width="437" height="417" alt="image" src="https://github.com/user-attachments/assets/2d70a4a6-0015-4fbb-a84b-da5dc75abee8" />
