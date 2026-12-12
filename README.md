@@ -63,7 +63,9 @@ DNS enumeration was performed using `nslookup` and `dig` commands to retrieve DN
 
 <img width="302" height="435" alt="Screenshot 2026-12-10 221941" src="https://github.com/user-attachments/assets/4721fa21-ca32-46a5-9988-866ec1cfe130" />
 
+
 <img width="938" height="666" alt="Screenshot 2026-12-10 222046" src="https://github.com/user-attachments/assets/e57655ae-5726-4b12-820c-1bb0d0fd91ca" />
+
 
 <img width="575" height="366" alt="Screenshot 2026-12-10 222112" src="https://github.com/user-attachments/assets/030cda5d-0c3b-4f7e-a0c1-a5b788487c64" />
 
