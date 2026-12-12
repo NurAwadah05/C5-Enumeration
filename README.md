@@ -218,3 +218,71 @@ SMB share enumeration.
   <img width="926" height="682" alt="image" src="https://github.com/user-attachments/assets/d880710d-8707-467b-8749-a8e199d07f96" />
 
  Password policy information.
+
+## Challenge 13 – NFS Exports Enumeration
+
+**Tool Used:** showmount
+
+**Target IP:** 192.168.56.104
+
+**Command:**
+```bash
+showmount -e 192.168.56.104
+```
+
+**Results:**
+
+The command successfully identified one NFS export on the target system. The exported directory was `/`, and the access list was set to `*`, indicating that the export was available to all hosts.
+
+<img width="297" height="87" alt="image" src="https://github.com/user-attachments/assets/36eb7859-5200-4930-847b-43c6539b9397" />
+
+## Challenge 16 – Version Detection
+
+**Tool Used:** Nmap
+
+**Target IP:** 192.168.56.104
+
+**Command:**
+```bash
+nmap -sV 192.168.56.104
+```
+
+**Results:**
+
+The Nmap version detection scan successfully identified multiple services and their software versions on the target system.
+
+The detected services included:
+
+| Port | Service | Version |
+|---|---|---|
+| 21 | FTP | vsftpd 2.3.4 |
+| 22 | SSH | OpenSSH 4.7p1 |
+| 80 | HTTP | Apache httpd 2.2.8 |
+| 2121 | FTP | ProFTPD 1.3.1 |
+| 3306 | MySQL | MySQL 5.0.51a |
+| 5432 | PostgreSQL | PostgreSQL 8.3.0–8.3.7 |
+
+<img width="886" height="826" alt="image" src="https://github.com/user-attachments/assets/2029ac79-7ea4-48e3-a34a-f8b9ca7c93e8" />
+
+## Challenge 17 – OS Detection
+
+**Tool Used:** Nmap (Kali Linux)
+
+**Target IP:** 192.168.56.104
+
+**Command:**
+```bash
+sudo nmap -O 192.168.56.104
+```
+
+**Results:**
+
+The Nmap OS detection scan identified the target operating system as Linux 2.6.X. The estimated OS version range was Linux 2.6.9 to Linux 2.6.33. The target was also identified as a general-purpose device with a network distance of one hop.
+
+Nmap did not display a specific accuracy percentage in the scan output.
+
+**OS Guess:** Linux 2.6.X
+
+**Accuracy:** Not displayed by Nmap.
+<img width="760" height="652" alt="image" src="https://github.com/user-attachments/assets/c5ee3421-bfca-4fa5-8b53-4d9cffd835c6" />
+
