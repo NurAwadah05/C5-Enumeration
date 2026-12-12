@@ -182,7 +182,7 @@ The SMB user enumeration script was executed, but it could not retrieve the comp
 
 SMB OS discovery successfully identified the target operating system, Samba version, computer name and domain. However, SMB user enumeration was unsuccessful due to MSRPC errors. Guest access was detected during the scan.
 
-### Challenge 12 – Enum4linux Enumeration
+## Challenge 12 – Enum4linux Enumeration
 
 **Tool Used:** Enum4linux
 
@@ -202,13 +202,19 @@ The scan successfully enumerated 34 user accounts, including root, msfadmin, use
 The scan also revealed that anonymous sessions were allowed and password complexity was disabled.
 
 
+<img width="905" height="762" alt="Screenshot 2026-12-12 171912" src="https://github.com/user-attachments/assets/512431ca-4dad-454c-9dc2-40186f15be57" />
 
 
+ Workgroup and NetBIOS information.
 
+  <img width="942" height="806" alt="image" src="https://github.com/user-attachments/assets/8566376f-84fa-4366-b7f4-59076e9566bd" />
 
+ Enumerated user accounts.
 
+  <img width="902" height="492" alt="image" src="https://github.com/user-attachments/assets/f033eacf-2fe7-4949-b0da-e8037a55ae2d" />
 
-- Screenshot 1: Workgroup and NetBIOS information.
-- Screenshot 2: Enumerated user accounts.
-- Screenshot 3: SMB share enumeration.
-- Screenshot 4: Password policy information.
+SMB share enumeration.
+
+  <img width="926" height="682" alt="image" src="https://github.com/user-attachments/assets/d880710d-8707-467b-8749-a8e199d07f96" />
+
+ Password policy information.
