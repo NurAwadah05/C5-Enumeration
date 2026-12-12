@@ -305,3 +305,41 @@ The RPC enumeration successfully identified several RPC services running on the 
 The scan also identified additional services such as nlockmgr.
 
 <img width="437" height="417" alt="image" src="https://github.com/user-attachments/assets/2d70a4a6-0015-4fbb-a84b-da5dc75abee8" />
+
+
+## Challenge 24 – Wireshark OS Detection
+
+**Tool Used:** Wireshark
+
+**Target IP:** 192.168.56.104
+
+**Network Interface:** eth1
+
+**Methodology:**
+
+Wireshark was used to capture network traffic between Kali Linux and the Metasploitable 2 target. An HTTP request was generated using curl to establish a TCP connection with the target.
+
+The following display filter was applied:
+
+```text
+tcp.flags.syn == 1 && tcp.flags.ack == 1
+```
+
+A TCP SYN/ACK packet from the target was selected and inspected.
+
+**Results:**
+
+- TCP SYN/ACK: Detected
+- Source IP: 192.168.56.104
+- TTL: 64
+- TCP Window Size: 5792
+
+**OS Analysis:**
+
+The TTL value of 64 indicates a possible Linux/Unix operating system. The TCP Window Size was 5792 bytes, which provides additional information for OS fingerprinting.
+
+<img width="330" height="127" alt="image" src="https://github.com/user-attachments/assets/230787a1-6828-497a-a3cf-53c9ad49b536" />
+
+<img width="801" height="407" alt="image" src="https://github.com/user-attachments/assets/04cf1bbe-3c90-4a44-813d-e5fe83fb9850" />
+
+<img width="780" height="527" alt="image" src="https://github.com/user-attachments/assets/b3a5e894-ed07-4ad7-a669-e32f0f1ea740" />
