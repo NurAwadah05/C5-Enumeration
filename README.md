@@ -343,3 +343,237 @@ The TTL value of 64 indicates a possible Linux/Unix operating system. The TCP Wi
 <img width="801" height="407" alt="image" src="https://github.com/user-attachments/assets/04cf1bbe-3c90-4a44-813d-e5fe83fb9850" />
 
 <img width="780" height="527" alt="image" src="https://github.com/user-attachments/assets/b3a5e894-ed07-4ad7-a669-e32f0f1ea740" />
+
+## Challenge 26 – Full Enumeration Profile
+
+**Target IP:** 192.168.56.104  
+**Target System:** Metasploitable 2  
+**Attacking Machine:** Kali Linux
+
+## 1. Open Ports
+
+**Tool Used:** Nmap
+
+**Command:**
+```bash
+nmap -F 192.168.56.104
+```
+
+The Nmap scan identified 18 open TCP ports on the target system.
+
+| Port | Service |
+|---|---|
+| 21 | FTP |
+| 22 | SSH |
+| 23 | Telnet |
+| 25 | SMTP |
+| 53 | DNS |
+| 80 | HTTP |
+| 111 | RPCbind |
+| 139 | NetBIOS |
+| 445 | SMB |
+| 513 | Login |
+| 514 | Shell |
+| 2049 | NFS |
+| 2121 | FTP |
+| 3306 | MySQL |
+| 5432 | PostgreSQL |
+| 5900 | VNC |
+| 6000 | X11 |
+| 8009 | AJP13 |
+
+<img width="822" height="700" alt="image" src="https://github.com/user-attachments/assets/03150cc2-c4e1-4a2a-b97b-559eec5edc35" />
+
+## 2. OS Fingerprint
+
+**Tool Used:** Nmap
+
+**Command:**
+```bash
+sudo nmap -O 192.168.56.104
+```
+
+**Results:**
+- Operating System: Linux
+- Kernel Family: Linux 2.6.X
+- Estimated Kernel Version: Linux 2.6.9–2.6.33
+- TTL Value: 64
+- 
+<img width="727" height="645" alt="image" src="https://github.com/user-attachments/assets/10397f8e-8e6c-4c4d-ae72-8e588c5600d1" />
+
+## 3. Service Versions
+
+**Tool Used:** Nmap
+
+**Command:**
+```bash
+nmap -sV 192.168.56.104
+```
+
+The scan identified several service versions running on the target.
+
+| Service | Version |
+|---|---|
+| FTP | vsftpd 2.3.4 |
+| SSH | OpenSSH 4.7p1 |
+| HTTP | Apache 2.2.8 |
+| FTP (2121) | ProFTPD 1.3.1 |
+| MySQL | 5.0.51a |
+| PostgreSQL | 8.3.0–8.3.7 |
+
+<img width="880" height="850" alt="image" src="https://github.com/user-attachments/assets/292b6540-5690-4b55-b456-a4e4a4d37fe9" />
+
+## 4. SMB Users and Shares
+
+**Tool Used:** Enum4linux
+
+**Command:**
+```bash
+enum4linux -a 192.168.56.104
+```
+
+**Results:**
+
+- Workgroup: WORKGROUP
+- Computer Name: METASPLOITABLE
+- Samba Version: 3.0.20-Debian
+- Anonymous SMB Session: Allowed
+- Total User Accounts Identified: 34
+
+Some identified accounts include:
+- root
+- msfadmin
+- user
+- postgres
+- www-data
+- ftp
+- mysql
+- daemon
+
+**SMB Shares:**
+
+| Share | Type | Access Result |
+|---|---|---|
+| print$ | Disk | Denied |
+| tmp | Disk | Mapping and listing successful |
+| opt | Disk | Denied |
+| IPC$ | IPC | N/A |
+| ADMIN$ | IPC | Denied |
+
+<img width="905" height="762" alt="Screenshot 2026-12-12 171912" src="https://github.com/user-attachments/assets/512431ca-4dad-454c-9dc2-40186f15be57" />
+
+
+ Workgroup and NetBIOS information.
+
+  <img width="942" height="806" alt="image" src="https://github.com/user-attachments/assets/8566376f-84fa-4366-b7f4-59076e9566bd" />
+
+ Enumerated user accounts.
+
+  <img width="902" height="492" alt="image" src="https://github.com/user-attachments/assets/f033eacf-2fe7-4949-b0da-e8037a55ae2d" />
+
+SMB share enumeration.
+
+  <img width="926" height="682" alt="image" src="https://github.com/user-attachments/assets/d880710d-8707-467b-8749-a8e199d07f96" />
+
+## 5. DNS Architecture
+
+**Tools Used:** nslookup, dig, dnsrecon
+
+DNS enumeration was performed to identify DNS records and investigate zone transfer availability.
+
+**Commands:**
+```bash
+nslookup google.com
+dig ANY google.com
+dig MX google.com
+dig axfr metasploitable.localdomain @192.168.56.104
+```
+
+**Results:**
+- DNS service was identified on port 53.
+- Google DNS records were successfully queried.
+- MX record identified: smtp.google.com.
+- Zone transfer attempt failed.
+- DNSSEC enumeration returned no NSEC records.
+- DNS cache snooping queries returned NOERROR with zero answer records.
+
+<img width="302" height="435" alt="Screenshot 2026-12-10 221941" src="https://github.com/user-attachments/assets/4721fa21-ca32-46a5-9988-866ec1cfe130" />
+
+<img width="938" height="666" alt="Screenshot 2026-12-10 222046" src="https://github.com/user-attachments/assets/e57655ae-5726-4b12-820c-1bb0d0fd91ca" />
+
+<img width="575" height="366" alt="Screenshot 2026-12-10 222112" src="https://github.com/user-attachments/assets/030cda5d-0c3b-4f7e-a0c1-a5b788487c64" />
+
+DNS Records: nslookup, dig ANY, dig MX
+
+
+## 7. NFS Exports
+
+**Tool Used:** showmount
+
+**Command:**
+```bash
+showmount -e 192.168.56.104
+```
+
+**Result:**
+```text
+Export list for 192.168.56.104:
+/ *
+```
+
+
+<img width="297" height="87" alt="image" src="https://github.com/user-attachments/assets/36eb7859-5200-4930-847b-43c6539b9397" />
+
+
+## 10. RPC Services
+
+**Tool Used:** rpcinfo
+
+**Command:**
+```bash
+rpcinfo -p 192.168.56.104
+```
+
+**Results:**
+
+| RPC Service | Port |
+|---|---|
+| Portmapper | 111 |
+| Status | 49530 UDP, 51740 TCP |
+| NFS | 2049 UDP/TCP |
+| Nlockmgr | 39965 UDP, 49857 TCP |
+| Mountd | 42665 UDP, 41114 TCP |
+
+
+<img width="437" height="417" alt="image" src="https://github.com/user-attachments/assets/2d70a4a6-0015-4fbb-a84b-da5dc75abee8" />
+
+
+## Challenge 27 – IPv6 Discovery
+
+**Tool Used:** Nmap
+
+**Target IPv6 Address:** `fe80::a00:27ff:fefa:f543`
+
+**Command:**
+```bash
+sudo nmap -6 -O 'fe80::a00:27ff:fefa:f543%eth1'
+```
+
+**Results:**
+- Host Status: Up
+- Operating System: Linux 2.6.X
+- OS Details: Linux 2.6.18–2.6.34
+- Device Type: General purpose
+- Network Distance: 1 hop
+
+**Open IPv6 Services:**
+
+| Port | Service |
+|---|---|
+| 22/tcp | SSH |
+| 53/tcp | DNS |
+| 2121/tcp | FTP |
+| 5432/tcp | PostgreSQL |
+
+<img width="745" height="337" alt="image" src="https://github.com/user-attachments/assets/f95f4d54-c1c2-4d8c-a00a-38e2d8831ee8" />
+
