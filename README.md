@@ -144,3 +144,71 @@ The `pwd` command showed the remote directory as `/`. The `ls` command completed
 
 Anonymous FTP access was successfully enabled on the target system. However, no files or directories were listed in the root directory during the enumeration.
 
+
+## Challenge 11 – SMB NSE Enumeration
+
+**Tools Used:** Zenmap (Nmap NSE Scripts)
+
+**Target IP:** 192.168.56.104
+
+**1. SMB OS Discovery**
+
+**Command:**
+```bash
+nmap --script smb-os-discovery -p445 192.168.56.104
+```
+
+<img width="795" height="530" alt="image" src="https://github.com/user-attachments/assets/66f8bd1c-7e6e-4dd6-a9ce-5343c8c397d8" />
+
+**Results:**
+
+The scan identified the target operating system as Unix, running Samba version 3.0.20-Debian. The computer name was identified as `metasploitable`, while the domain name was `localdomain`. Port 445/tcp was found open.
+
+**2. SMB User Enumeration**
+
+**Command:**
+```bash
+nmap --script smb-enum-users -p445 192.168.56.104
+```
+
+<img width="881" height="932" alt="image" src="https://github.com/user-attachments/assets/db9bf760-56f8-4e1b-841e-f07cd05ce1e3" />
+
+
+**Results:**
+
+The SMB user enumeration script was executed, but it could not retrieve the complete user list. The output showed that the server appeared to be Unix and guest access was detected. The enumeration failed because the SAMR and LSA requests returned MSRPC errors.
+
+**Conclusion:**
+
+SMB OS discovery successfully identified the target operating system, Samba version, computer name and domain. However, SMB user enumeration was unsuccessful due to MSRPC errors. Guest access was detected during the scan.
+
+### Challenge 12 – Enum4linux Enumeration
+
+**Tool Used:** Enum4linux
+
+**Target IP:** 192.168.56.104
+
+**Command:**
+```bash
+enum4linux -a 192.168.56.104
+```
+
+**Results:**
+
+The Enum4linux scan successfully retrieved information from the target system. The target was identified as METASPLOITABLE, with WORKGROUP as its workgroup name. The operating system was identified as Unix running Samba version 3.0.20-Debian.
+
+The scan successfully enumerated 34 user accounts, including root, msfadmin, user, www-data, postgres and mysql. It also identified five SMB shares: print$, tmp, opt, IPC$ and ADMIN$. The tmp share allowed mapping and directory listing, while access to print$, opt and ADMIN$ was denied.
+
+The scan also revealed that anonymous sessions were allowed and password complexity was disabled.
+
+
+
+
+
+
+
+
+- Screenshot 1: Workgroup and NetBIOS information.
+- Screenshot 2: Enumerated user accounts.
+- Screenshot 3: SMB share enumeration.
+- Screenshot 4: Password policy information.
